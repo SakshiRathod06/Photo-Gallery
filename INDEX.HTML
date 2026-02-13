@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Travel Gallery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .gallery-card { transition: transform 0.3s; cursor: pointer; border: none; overflow: hidden; }
+        .gallery-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important; }
+        .gallery-img { height: 250px; object-fit: cover; }
+        footer { background: #212529; color: white; padding: 30px 0; margin-top: 50px; }
+        section { padding: 60px 0; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">INDIA TRAVELS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About This</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="gallery" class="container">
+        <h2 class="text-center mb-5">Travel Destinations</h2>
+        <div class="row g-4" id="photo-grid">
+            </div>
+    </section>
+
+    <section id="about" class="bg-light">
+        <div class="container text-center">
+            <h2>About This Gallery</h2>
+            <p class="lead mt-4">Exploring the rich heritage of India through my lens.</p>
+        </div>
+    </section>
+
+    <footer class="text-center">
+       <p>Thanks </p>
+    </footer>
+
+    <script>
+       
+        const locations = [
+            { name: "Taj Mahal", file: "taj-mahal.html", img: "TAJ MAHAL.jpg" },
+            { name: "Qutub Minar", file: "qutub.html", img: "KUTUMMINAR.jpeg" },
+            { name: "Gateway of India", file: "gateway.html", img: "GATEWAY.jpeg" },
+            { name: "Ram Mandir", file: "rammandir.html", img: "RAM MANDIR.webp" },
+            { name: "Red Fort", file: "redfort.html", img: "RED FORT.jpeg" },
+            { name: "Vasai Fort", file: "vasai.html", img: "VASAI FORT.jpeg" },
+            { name: "Dwarkadhish", file: "dwarka.html", img: "VIRAR.jpeg" }
+        ];
+
+        const grid = document.getElementById('photo-grid');
+        locations.forEach(loc => {
+            grid.innerHTML += `
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="card gallery-card shadow-sm" onclick="window.location.href='${loc.file}'">
+                        <img src="${loc.img}" class="gallery-img card-img-top" alt="${loc.name}">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">${loc.name}</h5>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
